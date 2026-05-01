@@ -1,0 +1,209 @@
+{
+  "videoMaster": {
+    "default": "360",
+    "sources": {
+      "720": "video/v3/narnia_projecao_720.mp4",
+      "480": "video/v3/narnia_projecao_480.mp4",
+      "360": "video/v3/narnia_projecao_360.mp4"
+    }
+  },
+  "audio": {
+    "file": "audio/ambiente.mp3",
+    "enabled": true,
+    "volume": 1
+  },
+  "cenas": [
+    {
+      "start": 0,
+      "loop": true,
+      "cenaAudio": "Abertura Teatro",
+      "roteiro": [
+        "Título: O Cavalo e Seu Menino"
+      ]
+    },
+    {
+      "start": 10,
+      "loop": false,
+      "cenaAudio": "Abertura para começar o teatro",
+      "roteiro": [
+        "(Preparação para começar o teatro...)"
+      ]
+    },
+    {
+      "start": 19,
+      "loop": true,
+      "cenaAudio": "A cena se inicia",
+      "roteiro": [
+        "A cena se inicia com Shasta e Bri entrando pelo o final do salão."
+      ]
+    },
+    {
+      "start": 24,
+      "loop": false,
+      "cenaAudio": "Aslam: Primeiro Rugido de Aslam",
+      "roteiro": [
+        "Ele ouve um rugido e grita:",
+        "- Aravis, Huin corram! O leão está se aproximando."
+      ]
+    },
+    {
+      "start": 29,
+      "loop": true,
+      "cenaAudio": "Nevoeiro com Aslam oculto",
+      "roteiro": [
+        "Aravis e seu cavalo passam pela porta..."
+      ]
+    },
+    {
+      "start": 34,
+      "loop": false,
+      "cenaAudio": "Aslam: Segundo Rugido de Aslam",
+      "roteiro": [
+        "...ouve-se um rugido e Aravis cai no chão.",
+        "- Vamos socorrer Huin e Aravis."
+      ]
+    },
+    {
+      "start": 39,
+      "loop": true,
+      "cenaAudio": "Cena: Shasta, Aravis e Eremita",
+      "roteiro": [
+        "Shasta sai de seu cavalo e vai atá a porta com medo e coragem e diz:",
+        "- Vai para casa! Já para casa!",
+        "Shasta ajuda Aravis:",
+        "- Como você esta? Venha te deixarei num lugar seguro, no palacio do eremita.",
+        "Shasta deixa Aravis com ermita, que se deita numa cama.",
+        "Aravis diz: Shasta, eu não entendo por que aquele leão não me comeu. Ai, minha costas doem muito.",
+        "Eremita diz: Voce não tem febre. Ficará boa.",
+        "Shasta: Eu tambem não entendo, mas agora voce precida descansar.",
+        "Ele cuidará de voce e dos cavalos, preciso ir rápido para avisar o Rei Luna que Rabadash esta a caminho.",
+        "Shasta sai andando até o palco.",
+        "Enquanto ele anda ele fala para si mesmo:",
+        "- Nossa, o que esta acontecendo! Que nevoeiro, não consigo enxergar nada. Devo ser o cara mais desgraçado do mundo. Tudo dá certo com os outros, comigo nunca. Aravis, Huin e Bri estão no bem-bom com o eremita. Sempre assim...aff!",
+        "Então ja no palco ele começa a mostrar que algo está errado. Alguem estava caminhando com ele.",
+        "Shasta diz: Quem é voce? Fala baixinho"
+      ]
+    },
+    {
+      "start": 44,
+      "loop": false,
+      "cenaAudio": "Aslam: Alguém que esperava por sua voz",
+      "roteiro": [
+        "Aslam diz (mas ainda não aparecendo no telão): - Alguém que esperava por sua voz.",
+        "Shasta diz: Você é um gigante?"
+      ]
+    },
+    {
+      "start": 50,
+      "loop": false,
+      "cenaAudio": "Aslam: Pode me chamar de gigante.",
+      "roteiro": [
+        "Aslam: Pode me chamar de gigante.",
+        "Aslam: Mas não me pareço com as criaturas que você chama de gigantes."
+      ]
+    },
+    {
+      "start": 59,
+      "loop": true,
+      "cenaAudio": "Shasta: Não consigo vê-lo...",
+      "roteiro": [
+        "Shasta diz: - Não consigo vê-lo. (com voz tremula) Você não é ...uma coisa morta, e?",
+        "Vá embora, por favor. Nunca lhe fiz mal. Ó, sou o sujeito mais desgraçado do mundo!"
+      ]
+    },
+    {
+      "start": 62,
+      "loop": false,
+      "cenaAudio": "Aslam: Morto não respira assim",
+      "roteiro": [
+        "Aslam: - Morto não respira assim, Pode me contar as suas tristezas, rapaz."
+      ]
+    },
+    {
+      "start": 72,
+      "loop": true,
+      "cenaAudio": "Shasta: Contando a sua história",
+      "roteiro": [
+        "Então Shasta contou que ele não conheceu seu pai e mãe, que foi perseguido por leões, os perigos rm Tashbaan, a noite entre os tumulos, as feras que uivavam no deserto, o calor e a sede enquanto caminhava, outro leão que feriu a Aravis e que estava com fome, pois não comia por muito tempo."
+      ]
+    },
+    {
+      "start": 77,
+      "loop": false,
+      "cenaAudio": "Aslam: Não acho que seja um desgraçado!",
+      "roteiro": [
+        "Aslam diz: Não acho que seja um desgraçado!",
+        "Shasta: Mas não foi falta de sorte ter encontrado tanto leões?"
+      ]
+    },
+    {
+      "start": 85,
+      "loop": false,
+      "cenaAudio": "Aslam: Só ha um leão.",
+      "roteiro": [
+        "Aslam: Só ha um leão.",
+        "Shasta: - Não estou entendendo nada. Havia pelo menos dois naquela noite.."
+      ]
+    },
+    {
+      "start": 95,
+      "loop": false,
+      "cenaAudio": "Aslam: Só há um leão, mas tem o pé ligeiro.",
+      "roteiro": [
+        "Aslam: Só há um leão, mas tem o pé ligeiro.",
+        "Shasta: - Como sabe disso?"
+      ]
+    },
+    {
+      "start": 98,
+      "loop": false,
+      "cenaAudio": "Aslam: Eu sou o leão.",
+      "roteiro": [
+        "Aslam: Eu sou o leão. (Shasta fica surpreso!)",
+        "Aslam: - Fui eu o leão que o forçou a encontrar-se com Aravis. Fui eu o gato que o consolou na casa dos mortos. Fui eu o leão que espantou os chacais para que você dormisse. Fui eu o leão que assustou os cavalos a fim de que chegassem a tempo de avisar o rei Luna. E fui eu o leão que empurrou para praiaa canoa em que voce dormia, uma criança quase morta, para que um homem, acordado à meia noite, o acolhesse.",
+        "Shasta: Então foi você que machucou a Aravis?"
+      ]
+    },
+    {
+      "start": 138,
+      "loop": false,
+      "cenaAudio": "Aslam: fui eu",
+      "roteiro": [
+        "Aslam: fui eu",
+        "Shasta: Mas por que?"
+      ]
+    },
+    {
+      "start": 142,
+      "loop": false,
+      "cenaAudio": "Aslam: Filho! Estou contando a sua história e não a dela.",
+      "roteiro": [
+        "Aslam: Filho! Estou contando a sua história e não a dela. A cada um só conto a historia que lhe pertence.",
+        "Shasta : - Quem é voce?"
+      ]
+    },
+    {
+      "start": 155,
+      "loop": false,
+      "cenaAudio": "Aslam: Eu mesmo.",
+      "roteiro": [
+        "Aslam: - Eu mesmo.( entonaçao profunda) . Eu mesmo ( num tom suave) "
+      ]
+    },
+    {
+      "start": 162,
+      "loop": false,
+      "cenaAudio": "Shasta estende a mäo / Nevoeiro aparece",
+      "roteiro": [
+        "Shasta estende a mäo para tentar tocar o leão...",
+        "E de repente uma névoa aparece fazendo com que o leáo e Shasta suma."
+      ]
+    },
+    {
+      "start": 185,
+      "loop": true,
+      "cenaAudio": "Looping - Final Montanhas Arquelândia",
+      "roteiro": ["Looping - Final Montanhas Arquelândia"]
+    }
+  ]
+}

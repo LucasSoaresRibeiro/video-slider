@@ -1,0 +1,733 @@
+:root {
+  --bg-deep: #0a0a0a;
+  --bg-panel: #111318;
+  --text-muted: #8b95a5;
+  --text-body: #e2e6ee;
+  --accent: #f0a53d;
+  --accent-2: #3d8bf0;
+  --border: #1f2430;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  color: var(--text-body);
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #000;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Telão: vídeo em tela cheia (viewport inteiro) */
+.telao {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: #000;
+}
+
+.telao > .telao-vid--fundo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.telao-stack {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  box-sizing: border-box;
+  pointer-events: auto;
+}
+
+.telao-stage {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  flex-shrink: 0;
+  pointer-events: auto;
+}
+
+.telao-stage .telao-vid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.telao-vid--top {
+  z-index: 2;
+}
+
+.telao-vid--bottom {
+  z-index: 1;
+}
+
+.telao-vid--fundo {
+  z-index: 0;
+  pointer-events: none;
+  /* Preenche o ecrã: o nítido fica no .telao-stage; aqui o blur vê-se à volta. */
+  object-fit: cover;
+  object-position: center center;
+  transform: scale(1.1) translateZ(0);
+  filter: blur(32px) brightness(0.62) saturate(1.12) contrast(1.05);
+}
+
+@media (orientation: portrait) {
+  .telao-stage .telao-vid {
+    object-position: top center;
+  }
+
+  .telao-vid--fundo {
+    object-position: top center;
+  }
+
+  .telao-stack {
+    align-items: flex-start;
+    padding-top: max(0px, env(safe-area-inset-top, 0px));
+  }
+}
+
+/* Painel: barra inferior, sobre o vídeo, semitransparente */
+.painel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: auto;
+  z-index: 2;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  max-height: min(46vh, 520px);
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 1.25rem max(0.9rem, env(safe-area-inset-bottom, 0px));
+  padding-left: max(1.25rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
+  gap: 0.65rem;
+  background: rgba(11, 13, 20, 0.85);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 -10px 32px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  pointer-events: auto;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+}
+
+.painel.painel--oculto {
+  transform: translateY(100%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.painel-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  flex-wrap: wrap;
+  flex: 0 0 auto;
+}
+
+.painel h1 {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin: 0;
+}
+
+.painel-cabecalho .contador {
+  margin: 0;
+}
+
+.painel-acoes {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.painel-volume-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.painel-volume-slider {
+  width: 110px;
+  accent-color: var(--accent-2);
+}
+
+.painel-select-resolucao {
+  appearance: none;
+  border: 1px solid #44506a;
+  background: #1d2740;
+  color: #e9effb;
+  border-radius: 6px;
+  padding: 0.32rem 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  min-width: 64px;
+}
+
+.painel-btn {
+  appearance: none;
+  border: 1px solid #44506a;
+  background: #1d2740;
+  color: #e9effb;
+  border-radius: 6px;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.painel-btn:hover {
+  background: #243152;
+}
+
+.painel-btn:active {
+  transform: translateY(1px);
+}
+
+.painel-corpo {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+  min-height: 0;
+  flex: 1 1 auto;
+  align-items: stretch;
+}
+
+.painel-corpo > * {
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .painel-corpo {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr) minmax(0, 1fr);
+  }
+}
+
+.contador {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--accent-2);
+  line-height: 1.2;
+  margin-bottom: 0.25rem;
+}
+
+.contador .total {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+  background: #151821;
+  flex: 0 0 auto;
+}
+
+.card-audio {
+  border-left: 3px solid var(--accent);
+}
+
+.card-audio h2,
+.card-roteiro h2 {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+}
+
+.card-roteiro h2 {
+  color: var(--accent-2);
+}
+
+.card-audio .conteudo {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-body);
+}
+
+.card-audio .estado-cena {
+  margin: 0 0 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.card-roteiro {
+  border-left: 3px solid var(--accent-2);
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-height: min(32vh, 300px);
+}
+
+@media (min-width: 640px) {
+  .card-roteiro {
+    max-height: min(30vh, 320px);
+  }
+}
+
+.card-roteiro .conteudo-roteiro {
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: #c8d0dc;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 0.25rem;
+  text-wrap: pretty;
+  flex: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+.card-roteiro .conteudo-roteiro > div + div {
+  margin-top: 0.22rem;
+}
+
+/* Scroll suave no roteiro */
+.conteudo-roteiro::-webkit-scrollbar {
+  width: 6px;
+}
+.conteudo-roteiro::-webkit-scrollbar-thumb {
+  background: #2a3142;
+  border-radius: 3px;
+}
+
+.hint {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin: 0;
+  padding-top: 0.15rem;
+  line-height: 1.4;
+  opacity: 0.85;
+  flex: 0 0 auto;
+  text-align: center;
+}
+
+.hint kbd {
+  display: inline-block;
+  padding: 0.1em 0.4em;
+  font-size: 0.8em;
+  background: #1e2430;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--accent-2);
+}
+
+.indicador-slide-discreto {
+  position: absolute;
+  right: max(0.9rem, env(safe-area-inset-right, 0px));
+  bottom: max(0.9rem, env(safe-area-inset-bottom, 0px));
+  z-index: 3;
+  padding: 0.28rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(10, 14, 21, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: rgba(237, 243, 252, 0.72);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.indicador-slide-discreto--oculto {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.tabela-cenas {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  background: rgba(7, 10, 16, 0.95);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 0.75rem 1rem;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.tabela-cenas--oculta {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.tabela-cenas__header {
+  flex: 0 0 auto;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.tabela-cenas__header h2 {
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d7dfeb;
+}
+
+.tabela-cenas__print-btn {
+  appearance: none;
+  border: 1px solid #44506a;
+  background: #1d2740;
+  color: #e9effb;
+  border-radius: 6px;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tabela-cenas__print-btn:hover {
+  background: #243152;
+}
+
+.tabela-cenas__print-btn:active {
+  transform: translateY(1px);
+}
+
+.tabela-cenas__scroller {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border: 1px solid #2a3344;
+  border-radius: 8px;
+  background: rgba(18, 23, 34, 0.85);
+}
+
+.tabela-cenas__cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+  padding: 0.65rem;
+  width: 100%;
+}
+
+.detalhe-cena {
+  width: 100%;
+  border: 1px solid #2b3446;
+  border-radius: 8px;
+  background: rgba(20, 27, 40, 0.92);
+  padding: 0.7rem 0.75rem;
+}
+
+.detalhe-cena__numero {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8fa3be;
+  margin-bottom: 0.35rem;
+}
+
+.detalhe-cena__titulo {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: #f2f6fc;
+}
+
+.detalhe-cena__roteiro {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.detalhe-cena__roteiro-item {
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: #d3dbe8;
+}
+
+.detalhe-cena__roteiro-item--vazio {
+  color: #8fa3be;
+  font-style: italic;
+}
+
+/* ——— Slides / painel: mobile e notch ——— */
+@media (max-width: 767px) {
+  .painel {
+    max-height: min(72dvh, 85vh);
+    min-height: 0;
+    overflow: hidden;
+    padding: 0.55rem 0.65rem max(0.65rem, env(safe-area-inset-bottom, 0px));
+    padding-left: max(0.65rem, env(safe-area-inset-left, 0px));
+    padding-right: max(0.65rem, env(safe-area-inset-right, 0px));
+    gap: 0.5rem;
+  }
+
+  .painel-cabecalho,
+  .hint {
+    flex-shrink: 0;
+  }
+
+  .painel-corpo {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .contador {
+    font-size: clamp(1.15rem, 4.2vw, 1.5rem);
+  }
+
+  .contador .total {
+    font-size: 0.95rem;
+  }
+
+  .painel-btn {
+    padding: 0.3rem 0.55rem;
+    font-size: 0.72rem;
+  }
+
+  .painel-volume-slider {
+    width: 90px;
+  }
+
+  .painel-select-resolucao {
+    min-width: 58px;
+    font-size: 0.7rem;
+    padding: 0.28rem 0.35rem;
+  }
+
+  .card {
+    padding: 0.7rem 0.8rem;
+  }
+
+  .card-audio .conteudo {
+    font-size: clamp(0.9rem, 3.2vw, 1.05rem);
+  }
+
+  .card-roteiro {
+    max-height: min(26dvh, 220px);
+  }
+
+  .card-roteiro .conteudo-roteiro {
+    font-size: clamp(0.88rem, 3.1vw, 1rem);
+  }
+
+  .hint {
+    font-size: 0.62rem;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+
+  .tabela-cenas {
+    padding: 0.55rem 0.6rem;
+    padding-top: max(0.55rem, env(safe-area-inset-top, 0px));
+    padding-bottom: max(0.55rem, env(safe-area-inset-bottom, 0px));
+    padding-left: max(0.6rem, env(safe-area-inset-left, 0px));
+    padding-right: max(0.6rem, env(safe-area-inset-right, 0px));
+  }
+
+  .tabela-cenas__cards {
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+
+  .tabela-cenas__print-btn {
+    padding: 0.3rem 0.55rem;
+    font-size: 0.72rem;
+  }
+
+  .detalhe-cena {
+    padding: 0.6rem 0.65rem;
+  }
+
+  .detalhe-cena__titulo {
+    font-size: 0.88rem;
+  }
+
+  .detalhe-cena__roteiro-item {
+    font-size: 0.76rem;
+  }
+}
+
+body.modo-apresentacao-controle .telao {
+  display: none;
+}
+
+body.modo-apresentacao-controle .painel {
+  position: static;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  border-top: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: rgba(11, 13, 20, 0.96);
+}
+
+body.modo-apresentacao-controle .app {
+  overflow: auto;
+  background: #0a0c12;
+}
+
+body.modo-apresentacao-controle .hint {
+  text-align: left;
+}
+
+body.modo-apresentacao-controle .painel {
+  display: flex;
+  flex-direction: column;
+}
+
+body.modo-apresentacao-controle .painel-corpo {
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 2.8fr) minmax(0, 0.9fr);
+}
+
+body.modo-apresentacao-controle .card-roteiro {
+  max-height: none;
+  height: 100%;
+}
+
+body.modo-apresentacao-controle .card-roteiro .conteudo-roteiro {
+  height: 100%;
+}
+
+body.modo-apresentacao-projetor .painel,
+body.modo-apresentacao-projetor .tabela-cenas {
+  display: none !important;
+}
+
+@media print {
+  html,
+  body {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible;
+    background: #fff;
+    color: #000;
+  }
+
+  body.modo-impressao-cenas .app {
+    position: static;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #fff;
+  }
+
+  body.modo-impressao-cenas .app > *:not(#tabelaCenas) {
+    display: none !important;
+  }
+
+  body.modo-impressao-cenas #tabelaCenas {
+    position: static;
+    inset: auto;
+    display: block;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #fff;
+    border: 0;
+    padding: 0;
+  }
+
+  body.modo-impressao-cenas .tabela-cenas__header {
+    margin-bottom: 0.6rem;
+  }
+
+  body.modo-impressao-cenas .tabela-cenas__print-btn {
+    display: none;
+  }
+
+  body.modo-impressao-cenas .tabela-cenas__scroller {
+    overflow: visible;
+    height: auto !important;
+    max-height: none !important;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  body.modo-impressao-cenas .tabela-cenas__cards {
+    display: block;
+    padding: 0;
+    gap: 0.5rem;
+    overflow: visible;
+  }
+
+  body.modo-impressao-cenas .detalhe-cena {
+    display: block;
+    background: #fff;
+    border: 1px solid #ccc;
+    color: #000;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin: 0 0 0.5rem;
+  }
+
+  body.modo-impressao-cenas .detalhe-cena__numero,
+  body.modo-impressao-cenas .detalhe-cena__titulo,
+  body.modo-impressao-cenas .detalhe-cena__roteiro-item,
+  body.modo-impressao-cenas .detalhe-cena__roteiro-item--vazio,
+  body.modo-impressao-cenas .tabela-cenas__header h2 {
+    color: #000;
+  }
+}
+

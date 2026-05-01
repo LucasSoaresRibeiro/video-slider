@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>As Crônicas de Nárnia - O Menino e Seu Cavalo</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <audio id="audio-ambiente" preload="auto" loop aria-hidden="true"></audio>
+    <div class="app">
+      <section class="telao" aria-label="Telão">
+        <video
+          id="vFundo"
+          class="telao-vid telao-vid--fundo"
+          playsinline
+          muted
+          preload="auto"
+          aria-hidden="true"
+        ></video>
+        <div class="telao-stack">
+          <div id="telaoStage" class="telao-stage" aria-hidden="true">
+            <video id="v0" class="telao-vid" playsinline preload="auto" aria-label="Cena (camada 1)"></video>
+            <video id="v1" class="telao-vid" playsinline preload="auto" aria-label="Cena (camada 2)"></video>
+          </div>
+        </div>
+      </section>
+
+      <aside id="painel" class="painel" aria-label="Painel do operador">
+        <div class="painel-cabecalho">
+          <h1>Slides</h1>
+          <div class="painel-acoes">
+            <label for="sliderVolumeFundo" class="painel-volume-label">Volume Floresta</label>
+            <input
+              id="sliderVolumeFundo"
+              class="painel-volume-slider"
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+              value="100"
+              aria-label="Volume do áudio de fundo"
+            />
+            <label for="selectResolucaoVideoMaster" class="painel-volume-label">Resolucao</label>
+            <select id="selectResolucaoVideoMaster" class="painel-select-resolucao" aria-label="Resolução do vídeo master">
+              <option value="360">360</option>
+              <option value="480">480</option>
+              <option value="720">720</option>
+            </select>
+            <button id="btnApresentacao" type="button" class="painel-btn">Apresentação</button>
+          </div>
+          <div class="contador">
+            <span id="indiceAtual">—</span> <span class="total">/ <span id="totalCenas">—</span></span>
+          </div>
+        </div>
+
+        <div class="painel-corpo">
+          <div class="card card-audio">
+            <h2>Cena Atual</h2>
+            <p id="boxLoopAtual" class="estado-cena">—</p>
+            <p id="boxAudio" class="conteudo">—</p>
+          </div>
+          
+          <div class="card card-roteiro">
+            <h2>Roteiro</h2>
+            <div id="boxRoteiro" class="conteudo-roteiro">A carregar…</div>
+          </div>
+
+          <div class="card card-audio">
+            <h2>Próxima Cena</h2>
+            <p id="boxLoopProxima" class="estado-cena">—</p>
+            <p id="boxProximaCena" class="conteudo">—</p>
+          </div>
+
+        </div>
+
+        <p class="hint">
+          <kbd>→</kbd> avança &nbsp;·&nbsp; <kbd>←</kbd> volta &nbsp;·&nbsp; <kbd>↓</kbd> esconde painel &nbsp;·&nbsp;
+          <kbd>↑</kbd> mostra painel &nbsp;·&nbsp; <code>videos/</code>
+        </p>
+      </aside>
+
+      <div id="indicadorSlideDiscreto" class="indicador-slide-discreto indicador-slide-discreto--oculto" aria-hidden="true">
+        <span id="indiceAtualDiscreto">—</span>/<span id="totalCenasDiscreto">—</span>
+      </div>
+
+      <section id="tabelaCenas" class="tabela-cenas tabela-cenas--oculta" aria-label="Detalhe das cenas" aria-hidden="true">
+        <div class="tabela-cenas__header">
+          <h2>Detalhe das Cenas</h2>
+          <button id="btnImprimirCenas" type="button" class="tabela-cenas__print-btn" aria-label="Imprimir cards de detalhe das cenas">
+            Imprimir
+          </button>
+        </div>
+        <div class="tabela-cenas__scroller">
+          <div id="tabelaCenasConteudo" class="tabela-cenas__cards"></div>
+        </div>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
